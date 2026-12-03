@@ -10,6 +10,6 @@ export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {
   const sourceHeader = Locator('.TableHead .TableCell').nth(4)
   await expect(sourceHeader).toHaveText('Source')
 
-  const sourceCells = Locator('.TableBody .TableRow .TableCell:nth-child(5)')
-  await expect(sourceCells.first()).toHaveText('System')
+  const firstSourceCell = Locator('.TableBody .TableRow[aria-rowindex="2"] .TableCell').nth(4)
+  await expect(firstSourceCell).toHaveText('System')
 }

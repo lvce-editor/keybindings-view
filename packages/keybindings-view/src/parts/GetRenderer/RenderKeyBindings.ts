@@ -1,10 +1,14 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
+import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as GetKeyBindingsVirtualDom from '../GetKeyBindingsVirtualDom/GetKeyBindingsVirtualDom.ts'
 import * as GetScrollBarSize from '../GetScrollBarSize/GetScrollBarSize.ts'
 import * as GetVisibleKeyBindings from '../GetVisibleKeyBindings/GetVisibleKeyBindings.ts'
 
-export const renderKeyBindings = (oldState: KeyBindingsState, newState: KeyBindingsState): readonly any[] => {
+export const renderKeyBindings = (
+  oldState: KeyBindingsState,
+  newState: KeyBindingsState,
+): readonly [typeof ViewletCommand.SetDom2, number, readonly VirtualDomNode[]] => {
   const {
     columnWidth1,
     columnWidth2,

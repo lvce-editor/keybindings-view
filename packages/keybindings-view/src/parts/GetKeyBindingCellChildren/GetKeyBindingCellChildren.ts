@@ -21,7 +21,7 @@ interface Result {
 }
 
 // TODO needing childCount variable everywhere can be error prone
-export const getKeyBindingCellChildren = (keyBinding: VisibleKeyBinding): Result => {
+export const getKeyBindingCellChildren = (keyBinding: Pick<VisibleKeyBinding, 'isAlt' | 'isCtrl' | 'isShift' | 'key'>): Result => {
   const { isAlt = false, isCtrl = false, isShift = false, key } = keyBinding
   const children: VirtualDomNode[] = []
   if (isCtrl) {

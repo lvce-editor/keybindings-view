@@ -1,5 +1,6 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { KeyCode } from '@lvce-editor/virtual-dom-worker'
+import type { KeyBinding } from '../KeyBinding/KeyBinding.ts'
 import type { ParsedKeyBinding } from '../ParsedKeyBinding/ParsedKeyBinding.ts'
 import { keyBindingsStorageUri } from '../KeyBindingsStorageUri/KeyBindingsStorageUri.ts'
 import { parseKeyBindings } from '../ParseKeyBindings/ParseKeyBindings.ts'
@@ -18,12 +19,19 @@ const loadPersistedKeyBindings = async (): Promise<readonly unknown[] | undefine
   }
 }
 
-const isSnapshotMarker = (keyBinding: any): boolean => keyBinding?.$type === 'keybindings-snapshot'
+type PersistedKeyBinding = Omit<KeyBinding, 'key'> & Readonly<{ key: number | string }>
 
-const isValidKeyBinding = (keyBinding: any): boolean => {
+const isSnapshotMarker = (keyBinding: unknown): boolean => {
+  const marker = keyBinding as Readonly<{ $type?: string }> | null | undefined
+  return marker?.$type === 'keybindings-snapshot'
+}
+
+const isValidKeyBinding = (value: unknown): value is PersistedKeyBinding => {
+  if (!value || typeof value !== 'object') {
+    return false
+  }
+  const keyBinding = value as Partial<PersistedKeyBinding>
   return (
-    keyBinding &&
-    typeof keyBinding === 'object' &&
     typeof keyBinding.command === 'string' &&
     keyBinding.command.length > 0 &&
     (typeof keyBinding.key === 'number' || typeof keyBinding.key === 'string')
@@ -41,13 +49,16 @@ export const loadKeyBindings = async (): Promise<readonly ParsedKeyBinding[]> =>
     return defaultKeyBindings
   }
   const hasSnapshotMarker = persistedKeyBindings.some(isSnapshotMarker)
-  const hasLegacySnapshot = persistedKeyBindings.some((keyBinding: any) => keyBinding?.source === 'System')
-  const persistedSource = (keyBinding: any): string => keyBinding.source || (hasSnapshotMarker || hasLegacySnapshot ? 'System' : 'User')
+  const hasLegacySnapshot = persistedKeyBindings.some(
+    (keyBinding) => (keyBinding as Partial<PersistedKeyBinding> | null | undefined)?.source === 'System',
+  )
+  const persistedSource = (keyBinding: PersistedKeyBinding): string =>
+    keyBinding.source || (hasSnapshotMarker || hasLegacySnapshot ? 'System' : 'User')
   const normalizedKeyBindings = persistedKeyBindings
-    .filter((keyBinding: any) => !isSnapshotMarker(keyBinding) && isValidKeyBinding(keyBinding))
-    .map((keyBinding: any) => {
-      if (typeof keyBinding?.key !== 'string') {
-        return { ...keyBinding, source: persistedSource(keyBinding) }
+    .filter((keyBinding): keyBinding is PersistedKeyBinding => !isSnapshotMarker(keyBinding) && isValidKeyBinding(keyBinding))
+    .map((keyBinding): KeyBinding | undefined => {
+      if (typeof keyBinding.key !== 'string') {
+        return { ...keyBinding, key: keyBinding.key, source: persistedSource(keyBinding) }
       }
       const key = parseKeyBindingString(keyBinding.key)
       if (key === KeyCode.Unknown) {
@@ -55,7 +66,7 @@ export const loadKeyBindings = async (): Promise<readonly ParsedKeyBinding[]> =>
       }
       return { ...keyBinding, key, source: persistedSource(keyBinding) }
     })
-    .filter(Boolean)
+    .filter((keyBinding) => keyBinding !== undefined)
   const parsedPersistedKeyBindings = parseKeyBindings(normalizedKeyBindings)
   if (hasSnapshotMarker || hasLegacySnapshot) {
     return parsedPersistedKeyBindings
@@ -70,7 +81,6 @@ export const loadKeyBindings = async (): Promise<readonly ParsedKeyBinding[]> =>
 }
 
 export const loadDefaultKeyBindings = async (): Promise<readonly ParsedKeyBinding[]> => {
-  // @ts-ignore
   const defaultKeyBindings = await RendererWorker.invoke('KeyBindingsInitial.getKeyBindings')
   return parseKeyBindings(defaultKeyBindings)
 }

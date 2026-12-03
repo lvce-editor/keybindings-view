@@ -1,13 +1,7 @@
 import type { ParsedKeyBinding } from '../ParsedKeyBinding/ParsedKeyBinding.ts'
 
-const withEmptyMatch = (keyBinding: ParsedKeyBinding): ParsedKeyBinding => {
-  return {
-    ...keyBinding,
-    commandMatches: [],
-    keyMatches: [],
-  }
-}
+type Matches = Pick<ParsedKeyBinding, 'commandMatches' | 'keyMatches'>
 
-export const withEmptyMatches = (keyBindings: readonly ParsedKeyBinding[]): readonly ParsedKeyBinding[] => {
-  return keyBindings.map(withEmptyMatch)
+export const withEmptyMatches = <T>(keyBindings: readonly T[]): readonly (T & Matches)[] => {
+  return keyBindings.map((keyBinding) => ({ ...keyBinding, commandMatches: [], keyMatches: [] }))
 }

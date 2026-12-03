@@ -20,7 +20,7 @@ export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {
   const sourceHeader = headerCells.nth(4)
   await expect(sourceHeader).toHaveText('Source')
 
-  const firstRowCells = Locator('.TableBody .TableRow').first().locator('.TableCell')
+  const firstRowCells = Locator('.TableBody .TableRow[aria-rowindex="2"] .TableCell')
   await expect(firstRowCells).toHaveCount(5)
   const firstCommand = firstRowCells.nth(1)
   await expect(firstCommand).toHaveText('About.handleClickClose')

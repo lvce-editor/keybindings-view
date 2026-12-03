@@ -1,5 +1,6 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 
 const getCss = (columnWidth1: number, columnWidth2: number, columnWidth3: number, sourceColumnWidth: number): string => {
   return `.KeyBindings {
@@ -10,7 +11,7 @@ const getCss = (columnWidth1: number, columnWidth2: number, columnWidth3: number
 }`
 }
 
-export const renderColumnWidths = (oldState: KeyBindingsState, newState: KeyBindingsState): readonly any[] => {
+export const renderColumnWidths = (oldState: KeyBindingsState, newState: KeyBindingsState): RenderCommand => {
   const { columnWidth1, columnWidth2, columnWidth3, sourceColumnWidth, uid } = newState
   const css = getCss(columnWidth1, columnWidth2, columnWidth3, sourceColumnWidth)
   return [ViewletCommand.SetCss, uid, css]

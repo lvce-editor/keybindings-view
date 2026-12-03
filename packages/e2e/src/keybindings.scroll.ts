@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'keybindings.scroll'
 
+// The scenario needs fixed row and viewport dimensions to verify the expected scroll position.
 export const skip = 1
 
 export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {

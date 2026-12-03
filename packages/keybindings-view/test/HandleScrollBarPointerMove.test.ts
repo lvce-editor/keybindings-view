@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import type { KeyBindingsState } from '../src/parts/KeyBindingsState/KeyBindingsState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as HandleScrollBarPointerMove from '../src/parts/HandleScrollBarPointerMove/HandleScrollBarPointerMove.ts'
+import { parseKeyBindings } from '../src/parts/ParseKeyBindings/ParseKeyBindings.ts'
 
 test('handleScrollBarPointerMove - returns same state when scrollBarPointerDown is false', () => {
   const state: KeyBindingsState = { ...createDefaultState(), scrollBarPointerDown: false }
@@ -10,7 +11,7 @@ test('handleScrollBarPointerMove - returns same state when scrollBarPointerDown 
 })
 
 test('handleScrollBarPointerMove - updates deltaY when scrollBarPointerDown is true', () => {
-  const items = Array.from({ length: 50 }, (_, i) => ({ id: String(i) }))
+  const items = parseKeyBindings(Array.from({ length: 50 }, (_, index) => ({ command: `test.${index}`, key: index })))
   const state: KeyBindingsState = {
     ...createDefaultState(),
     deltaY: 0,
@@ -18,7 +19,7 @@ test('handleScrollBarPointerMove - updates deltaY when scrollBarPointerDown is t
     handleOffset: 25,
     height: 500,
     itemHeight: 30,
-    items: items as any,
+    items,
     maxVisibleItems: 20,
     scrollBarHeight: 50,
     scrollBarPointerDown: true,
@@ -55,7 +56,7 @@ test('handleScrollBarPointerMove - updates deltaY to 0 when at top', () => {
 })
 
 test('handleScrollBarPointerMove - updates deltaY to finalDeltaY when at bottom', () => {
-  const items = Array.from({ length: 50 }, (_, i) => ({ id: String(i) }))
+  const items = parseKeyBindings(Array.from({ length: 50 }, (_, index) => ({ command: `test.${index}`, key: index })))
   const state: KeyBindingsState = {
     ...createDefaultState(),
     deltaY: 0,
@@ -63,7 +64,7 @@ test('handleScrollBarPointerMove - updates deltaY to finalDeltaY when at bottom'
     handleOffset: 25,
     height: 480,
     itemHeight: 24,
-    items: items as any,
+    items,
     maxVisibleItems: 20,
     scrollBarHeight: 50,
     scrollBarPointerDown: true,

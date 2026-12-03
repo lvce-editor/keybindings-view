@@ -8,5 +8,5 @@ export interface ParsedKeyBinding {
   readonly keyMatches: readonly number[]
   readonly rawKey: number
   readonly source?: string
-  readonly when: number
+  readonly when?: string | number
 }

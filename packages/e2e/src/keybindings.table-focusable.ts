@@ -2,9 +2,9 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'keybindings.table-focusable'
 
-export const test: Test = async (api) => {
-  await api.KeyBindingsEditor.open()
+export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {
+  await KeyBindingsEditor.open()
 
-  const table = api.Locator('.Table')
-  await api.expect(table).toHaveAttribute('tabindex', '0')
+  const table = Locator('.Table')
+  await expect(table).toHaveAttribute('tabindex', '0')
 }
