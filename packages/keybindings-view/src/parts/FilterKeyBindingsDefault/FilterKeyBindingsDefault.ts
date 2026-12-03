@@ -1,6 +1,10 @@
+import type { ParsedKeyBinding } from '../ParsedKeyBinding/ParsedKeyBinding.ts'
 import * as FilterKeyBinding from '../FilterKeyBinding/FilterKeyBinding.ts'
 
-export const filterKeyBindingsDefault = (keyBindings: readonly any[], value: string): readonly any[] => {
+export const filterKeyBindingsDefault = <T extends Pick<ParsedKeyBinding, 'command' | 'key'>>(
+  keyBindings: readonly T[],
+  value: string,
+): readonly (T & Pick<ParsedKeyBinding, 'commandMatches' | 'keyMatches'>)[] => {
   const filteredKeyBindings = []
   for (const keyBinding of keyBindings) {
     const { command, key } = keyBinding

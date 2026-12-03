@@ -3,7 +3,7 @@ import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
 
 export const handleTableFocus = async (state: KeyBindingsState): Promise<KeyBindingsState> => {
   const { focus, tableFocused } = state
-  if (focus === WhenExpression.FocusKeyBindingsTable && tableFocused) {
+  if (tableFocused && focus === WhenExpression.FocusKeyBindingsTable) {
     return state
   }
   return {

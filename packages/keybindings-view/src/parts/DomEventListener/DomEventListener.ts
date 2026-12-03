@@ -5,5 +5,5 @@ export interface DomEventListener {
   readonly passive?: boolean
   // TODO maybe use flags enum for options
   readonly preventDefault?: boolean
-  readonly trackPointerEvents?: any
+  readonly trackPointerEvents?: readonly [move: number, up: number]
 }

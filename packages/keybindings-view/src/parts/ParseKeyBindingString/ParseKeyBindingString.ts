@@ -42,13 +42,13 @@ const keyAliases: Record<string, number> = {
 const getKeyCode = (part: string): number => {
   const normalized = part.toLowerCase()
   if (/^[a-z]$/.test(normalized)) {
-    return (KeyCode as any)[`Key${normalized.toUpperCase()}`]
+    return KeyCode[`Key${normalized.toUpperCase()}` as keyof typeof KeyCode]
   }
   if (/^\d$/.test(normalized)) {
-    return (KeyCode as any)[`Digit${normalized}`]
+    return KeyCode[`Digit${normalized}` as keyof typeof KeyCode]
   }
   if (/^f([1-9]|1[0-2])$/.test(normalized)) {
-    return (KeyCode as any)[normalized.toUpperCase()]
+    return KeyCode[normalized.toUpperCase() as keyof typeof KeyCode]
   }
   return keyAliases[normalized] || KeyCode.Unknown
 }

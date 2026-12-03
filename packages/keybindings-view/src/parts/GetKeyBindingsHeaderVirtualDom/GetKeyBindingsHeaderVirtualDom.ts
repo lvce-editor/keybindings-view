@@ -4,6 +4,7 @@ import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getKeyBindingsInputVirtualDom } from '../GetKeyBindingsInputVirtualDom/GetKeyBindingsInputVirtualDom.ts'
 import * as GetKeyBindingsSearchActionsVirtualDom from '../GetKeyBindingsSearchActionsVirtualDom/GetKeyBindingsSearchActionsVirtualDom.ts'
+import * as KeyBindingStrings from '../KeyBindingStrings/KeyBindingStrings.ts'
 
 const headerNode: VirtualDomNode = {
   childCount: 1,
@@ -13,13 +14,13 @@ const headerNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-const searchWrapperNode: VirtualDomNode = {
-  ariaLabel: 'KeyBindings',
+const getSearchWrapperNode = (): VirtualDomNode => ({
+  ariaLabel: KeyBindingStrings.keyBindings(),
   childCount: 2,
   className: ClassNames.KeyBindingsSearchWrapper,
   role: 'search',
   type: VirtualDomElements.Div,
-}
+})
 
 export const getKeyBindingsHeaderVirtualDom = (
   isRecordingKeys: boolean,
@@ -29,7 +30,7 @@ export const getKeyBindingsHeaderVirtualDom = (
 ): readonly VirtualDomNode[] => {
   return [
     headerNode,
-    searchWrapperNode,
+    getSearchWrapperNode(),
     getKeyBindingsInputVirtualDom(placeholder),
     ...GetKeyBindingsSearchActionsVirtualDom.getKeyBindingsSearchActionsVirtualDom(isRecordingKeys, isSortingByPrecedence, hasValue),
   ]

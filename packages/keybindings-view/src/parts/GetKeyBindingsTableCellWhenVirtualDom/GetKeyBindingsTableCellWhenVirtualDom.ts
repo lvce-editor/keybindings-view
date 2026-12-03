@@ -20,7 +20,9 @@ const inputNode: VirtualDomNode = {
   type: VirtualDomElements.Input,
 }
 
-export const getKeyBindingsTableCellWhenDom = (keyBinding: VisibleKeyBinding): readonly VirtualDomNode[] => {
+export const getKeyBindingsTableCellWhenDom = (
+  keyBinding: Partial<Pick<VisibleKeyBinding, 'isEditingWhenExpression'>> & Readonly<{ when?: string }>,
+): readonly VirtualDomNode[] => {
   const { isEditingWhenExpression, when } = keyBinding
   if (isEditingWhenExpression) {
     return [cell, inputNode]

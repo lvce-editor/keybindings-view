@@ -1,10 +1,12 @@
 import { expect, test } from '@jest/globals'
+import type { KeyBindingsState } from '../src/parts/KeyBindingsState/KeyBindingsState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffKeyBindings from '../src/parts/DiffKeyBindings/DiffKeyBindings.ts'
+import { parseKeyBindings } from '../src/parts/ParseKeyBindings/ParseKeyBindings.ts'
 
-const base = (): any => {
-  const commonItems = [1, 2, 3] as any[]
-  const s = {
+const createState = (): KeyBindingsState => {
+  const commonItems = parseKeyBindings([1, 2, 3].map((key) => ({ command: `test.${key}`, key })))
+  return {
     ...createDefaultState(),
     columnWidth1: 100,
     columnWidth2: 200,
@@ -18,19 +20,18 @@ const base = (): any => {
     minLineY: 0,
     selectedIndex: 0,
   }
-  return { commonItems, s }
 }
 
 test('isEqual - identical keybinding-related fields', () => {
-  const { s } = base()
-  const a = s
-  const b = s
+  const state = createState()
+  const a = state
+  const b = state
   expect(DiffKeyBindings.isEqual(a, b)).toBe(true)
 })
 
 test('isEqual - change items reference -> not equal', () => {
-  const { s } = base()
-  const a = s
-  const b = { ...s, items: [1, 2, 3] as any[] }
+  const state = createState()
+  const a = state
+  const b = { ...state, items: [...state.items] }
   expect(DiffKeyBindings.isEqual(a, b)).toBe(false)
 })

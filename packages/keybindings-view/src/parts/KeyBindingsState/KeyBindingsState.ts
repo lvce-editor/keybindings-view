@@ -2,7 +2,7 @@ import type { List } from '../List/List.ts'
 import type { ParsedKeyBinding } from '../ParsedKeyBinding/ParsedKeyBinding.ts'
 import type { VisibleKeyBinding } from '../VisibleKeyBinding/VisibleKeyBinding.ts'
 
-export interface KeyBindingsState extends List<any> {
+export interface KeyBindingsState extends List<ParsedKeyBinding> {
   readonly columnWidth0: number
   readonly columnWidth1: number
   readonly columnWidth2: number

@@ -2,9 +2,9 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'keybindings.search-actions'
 
-export const test: Test = async (api) => {
-  await api.KeyBindingsEditor.open()
+export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {
+  await KeyBindingsEditor.open()
 
-  const actions = api.Locator('.KeyBindingsSearchButtons .SearchFieldButton')
-  await api.expect(actions).toHaveCount(3)
+  const actions = Locator('.KeyBindingsSearchButtons .SearchFieldButton')
+  await expect(actions).toHaveCount(3)
 }

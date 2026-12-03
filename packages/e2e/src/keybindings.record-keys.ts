@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'keybindings.record-keys'
 
+// The scenario still needs to enter a shortcut and verify that it appears in the recording input.
 export const skip = 1
 
 export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {

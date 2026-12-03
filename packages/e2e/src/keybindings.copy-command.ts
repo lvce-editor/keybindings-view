@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'keybindings.copy-command'
 
+// The scenario still needs a clipboard assertion for the copied command.
 export const skip = 1
 
 export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {

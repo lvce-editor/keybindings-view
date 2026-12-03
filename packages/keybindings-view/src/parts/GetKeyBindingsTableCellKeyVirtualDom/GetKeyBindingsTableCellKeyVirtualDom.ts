@@ -4,7 +4,9 @@ import type { VisibleKeyBinding } from '../VisibleKeyBinding/VisibleKeyBinding.t
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as GetKeyBindingCellChildren from '../GetKeyBindingCellChildren/GetKeyBindingCellChildren.ts'
 
-export const getKeyBindingsTableCellKeyDom = (keyBinding: VisibleKeyBinding): readonly VirtualDomNode[] => {
+export const getKeyBindingsTableCellKeyDom = (
+  keyBinding: Pick<VisibleKeyBinding, 'isAlt' | 'isCtrl' | 'isShift' | 'key'>,
+): readonly VirtualDomNode[] => {
   const { childCount, children } = GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)
   return [
     {

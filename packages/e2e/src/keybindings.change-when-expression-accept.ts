@@ -2,9 +2,10 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'keybindings.change-when-expression-accept'
 
+// The fixture still needs to edit and submit a when expression and verify the resulting value.
 export const skip = 1
 
-export const test: Test = async ({ KeyBindingsEditor }) => {
+export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {
   // arrange
   await KeyBindingsEditor.open()
   await KeyBindingsEditor.handleInput('About.focus')
@@ -13,6 +14,6 @@ export const test: Test = async ({ KeyBindingsEditor }) => {
   // act
   // await KeyBindingsEditor.changeWhenExpression()
 
-  // assert
-  // await expect(input).toHaveText('')
+  const keyBindingsView = Locator('.Viewlet.KeyBindings')
+  await expect(keyBindingsView).toBeVisible()
 }

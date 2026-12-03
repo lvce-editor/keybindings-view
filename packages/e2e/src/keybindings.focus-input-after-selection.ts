@@ -2,13 +2,15 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'keybindings.focus-input-after-selection'
 
-export const test: Test = async (api) => {
-  await api.KeyBindingsEditor.open()
-  await api.KeyBindingsEditor.handleInput('About.focus')
-  await api.Command.execute('KeyBindings.handleClickIndex', 1, false)
+export const test: Test = async ({ Command, expect, KeyBindingsEditor, Locator }) => {
+  await KeyBindingsEditor.open()
+  await KeyBindingsEditor.handleInput('About.focus')
+  await Command.execute('KeyBindings.handleClickIndex', 1, false)
 
-  await api.expect(api.Locator('.Table')).toBeFocused()
-  await api.Command.execute('KeyBindings.focusInput')
+  const table = Locator('.Table')
+  await expect(table).toBeFocused()
+  await Command.execute('KeyBindings.focusInput')
 
-  await api.expect(api.Locator('.KeyBindingsSearchInputBox')).toBeFocused()
+  const keyBindingsSearchInputBox = Locator('.KeyBindingsSearchInputBox')
+  await expect(keyBindingsSearchInputBox).toBeFocused()
 }

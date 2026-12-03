@@ -2,10 +2,10 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'keybindings.clear-button-disabled'
 
-export const test: Test = async (api) => {
-  await api.KeyBindingsEditor.open()
+export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {
+  await KeyBindingsEditor.open()
 
-  const button = api.Locator('[name="ClearSearchInput"]')
-  await api.expect(button).toHaveClass('SearchFieldButtonDisabled')
-  await api.expect(button).toHaveAttribute('title', 'Clear Search Input')
+  const button = Locator('[name="ClearSearchInput"]')
+  await expect(button).toHaveClass('SearchFieldButtonDisabled')
+  await expect(button).toHaveAttribute('title', 'Clear Search Input')
 }

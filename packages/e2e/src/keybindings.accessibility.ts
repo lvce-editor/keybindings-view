@@ -12,7 +12,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 // windows narrator says: "alert, no results found"
 // orca says: "no results found"
 
-export const name = 'viewlet.keybindings'
+export const name = 'keybindings.accessibility'
 
 export const test: Test = async ({ expect, KeyBindingsEditor, Locator }) => {
   // act

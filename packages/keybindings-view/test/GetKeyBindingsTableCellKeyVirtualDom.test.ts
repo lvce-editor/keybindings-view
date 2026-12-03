@@ -1,15 +1,14 @@
 import { expect, test } from '@jest/globals'
-import type { VisibleKeyBinding } from '../src/parts/VisibleKeyBinding/VisibleKeyBinding.ts'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import * as GetKeyBindingsTableCellKeyVirtualDom from '../src/parts/GetKeyBindingsTableCellKeyVirtualDom/GetKeyBindingsTableCellKeyVirtualDom.ts'
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getKeyBindingsTableCellKeyDom - no modifiers', () => {
-  const keyBinding: VisibleKeyBinding = {
+  const keyBinding = {
     isCtrl: false,
     isShift: false,
     key: 'A',
-  } as any
+  }
   expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toEqual([
     {
       childCount: 1,
@@ -30,11 +29,11 @@ test('getKeyBindingsTableCellKeyDom - no modifiers', () => {
 })
 
 test('getKeyBindingsTableCellKeyDom - with ctrl', () => {
-  const keyBinding: VisibleKeyBinding = {
+  const keyBinding = {
     isCtrl: true,
     isShift: false,
     key: 'A',
-  } as any
+  }
   expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toEqual([
     {
       childCount: 3,
@@ -70,11 +69,11 @@ test('getKeyBindingsTableCellKeyDom - with ctrl', () => {
 })
 
 test('getKeyBindingsTableCellKeyDom - with shift', () => {
-  const keyBinding: VisibleKeyBinding = {
+  const keyBinding = {
     isCtrl: false,
     isShift: true,
     key: 'A',
-  } as any
+  }
   expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toEqual([
     {
       childCount: 3,
@@ -110,11 +109,11 @@ test('getKeyBindingsTableCellKeyDom - with shift', () => {
 })
 
 test('getKeyBindingsTableCellKeyDom - with ctrl and shift', () => {
-  const keyBinding: VisibleKeyBinding = {
+  const keyBinding = {
     isCtrl: true,
     isShift: true,
     key: 'A',
-  } as any
+  }
   expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toEqual([
     {
       childCount: 5,

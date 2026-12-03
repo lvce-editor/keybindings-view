@@ -10,6 +10,6 @@ const cell: VirtualDomNode = {
   type: VirtualDomElements.Td,
 }
 
-export const getKeyBindingsTableCellSourceDom = (keyBinding: VisibleKeyBinding): readonly VirtualDomNode[] => {
+export const getKeyBindingsTableCellSourceDom = (keyBinding: Pick<VisibleKeyBinding, 'source'>): readonly VirtualDomNode[] => {
   return [cell, text(keyBinding.source || 'System')]
 }

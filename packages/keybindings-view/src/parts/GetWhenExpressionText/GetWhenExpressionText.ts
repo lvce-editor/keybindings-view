@@ -40,6 +40,6 @@ const map = [
   /* 38 */ 'FocusSourceActions',
 ]
 
-export const getWhenExpressionText = (whenExpression: number): string => {
-  return map[whenExpression] || 'n/a'
+export const getWhenExpressionText = (whenExpression: string | number | undefined): string => {
+  return map[whenExpression as number] || 'n/a'
 }

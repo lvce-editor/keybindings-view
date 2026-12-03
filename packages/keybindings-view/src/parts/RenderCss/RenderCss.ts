@@ -1,9 +1,10 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import { getCss } from '../GetCss/GetCss.ts'
 import { getScrollBarSize } from '../GetScrollBarSize/GetScrollBarSize.ts'
 
-export const renderCss = (oldState: KeyBindingsState, newState: KeyBindingsState): readonly any[] => {
+export const renderCss = (oldState: KeyBindingsState, newState: KeyBindingsState): RenderCommand => {
   const {
     columnWidth0,
     columnWidth1,
