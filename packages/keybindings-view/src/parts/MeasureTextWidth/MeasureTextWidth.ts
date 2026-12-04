@@ -12,16 +12,7 @@ export const measureTextWidth = async (
   try {
     const isMonospaceFont = false
     const charWidth = 0
-    return await TextMeasurementWorker.invoke(
-      'TextMeasurement.measureTextWidth',
-      text,
-      fontWeight,
-      fontSize,
-      fontFamily,
-      letterSpacing,
-      isMonospaceFont,
-      charWidth,
-    )
+    return await TextMeasurementWorker.measureTextWidth(text, fontWeight, fontSize, fontFamily, letterSpacing, isMonospaceFont, charWidth)
   } catch {
     return fallbackWidth
   }

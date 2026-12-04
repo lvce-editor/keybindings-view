@@ -8,7 +8,7 @@ import { parseKeyBindingString } from '../ParseKeyBindingString/ParseKeyBindingS
 
 const loadPersistedKeyBindings = async (): Promise<readonly unknown[] | undefined> => {
   try {
-    const content = await RendererWorker.invoke('FileSystem.readFile', keyBindingsStorageUri)
+    const content = await RendererWorker.readFile(keyBindingsStorageUri)
     if (typeof content !== 'string') {
       return undefined
     }
@@ -81,6 +81,6 @@ export const loadKeyBindings = async (): Promise<readonly ParsedKeyBinding[]> =>
 }
 
 export const loadDefaultKeyBindings = async (): Promise<readonly ParsedKeyBinding[]> => {
-  const defaultKeyBindings = await RendererWorker.invoke('KeyBindingsInitial.getKeyBindings')
+  const defaultKeyBindings = await RendererWorker.getKeyBindings()
   return parseKeyBindings(defaultKeyBindings)
 }
