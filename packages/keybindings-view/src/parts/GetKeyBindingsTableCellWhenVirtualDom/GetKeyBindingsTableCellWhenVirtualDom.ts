@@ -23,9 +23,9 @@ const inputNode: VirtualDomNode = {
 export const getKeyBindingsTableCellWhenDom = (
   keyBinding: Partial<Pick<VisibleKeyBinding, 'isEditingWhenExpression'>> & Readonly<{ when?: string }>,
 ): readonly VirtualDomNode[] => {
-  const { isEditingWhenExpression, when } = keyBinding
+  const { isEditingWhenExpression, when = '' } = keyBinding
   if (isEditingWhenExpression) {
     return [cell, inputNode]
   }
-  return [cell, text(when || '')]
+  return [cell, text(when)]
 }
