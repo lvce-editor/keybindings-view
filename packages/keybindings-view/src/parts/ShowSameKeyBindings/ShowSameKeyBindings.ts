@@ -1,11 +1,12 @@
 import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
+import { getItemAtIndex } from '../GetItemAtIndex/GetItemAtIndex.ts'
 import * as GetKeyModifierPrefix from '../GetKeyModifierPrefix/GetKeyModifierPrefix.ts'
 import * as HandleInput from '../HandleInput/HandleInput.ts'
 import * as InputSource from '../InputSource/InputSource.ts'
 
 export const showSameKeyBindings = async (state: KeyBindingsState): Promise<KeyBindingsState> => {
   const { items, selectedIndex } = state
-  const item = items[selectedIndex]
+  const item = getItemAtIndex(items, selectedIndex)
   if (!item) {
     return state
   }

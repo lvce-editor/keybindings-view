@@ -1,5 +1,6 @@
 import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
 import type { ParsedKeyBinding } from '../ParsedKeyBinding/ParsedKeyBinding.ts'
+import { getItemAtIndex } from '../GetItemAtIndex/GetItemAtIndex.ts'
 import * as LoadKeyBindings from '../LoadKeyBindings/LoadKeyBindings.ts'
 import * as PersistKeyBindings from '../PersistKeyBindings/PersistKeyBindings.ts'
 import * as UpdateKeyBindings from '../UpdateKeyBindings/UpdateKeyBindings.ts'
@@ -10,7 +11,7 @@ const isSameKeyBinding = (a: ParsedKeyBinding, b: ParsedKeyBinding): boolean => 
 
 export const resetKeyBinding = async (state: KeyBindingsState): Promise<KeyBindingsState> => {
   const { items, parsedKeyBindings, selectedIndex } = state
-  const selectedItem = items[selectedIndex]
+  const selectedItem = getItemAtIndex(items, selectedIndex)
   if (!selectedItem || selectedItem.source !== 'User') {
     return state
   }

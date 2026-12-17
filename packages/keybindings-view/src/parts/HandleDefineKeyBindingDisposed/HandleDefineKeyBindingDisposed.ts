@@ -2,6 +2,7 @@ import { KeyCode } from '@lvce-editor/virtual-dom-worker'
 import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
 import type { ParsedKeyBinding } from '../ParsedKeyBinding/ParsedKeyBinding.ts'
 import * as DefineKeyBindingMode from '../DefineKeyBindingMode/DefineKeyBindingMode.ts'
+import { getItemAtIndex } from '../GetItemAtIndex/GetItemAtIndex.ts'
 import * as ParseKey from '../ParseKey/ParseKey.ts'
 import * as ParseKeyBindingString from '../ParseKeyBindingString/ParseKeyBindingString.ts'
 import * as PersistKeyBindings from '../PersistKeyBindings/PersistKeyBindings.ts'
@@ -13,7 +14,7 @@ const isSameKeyBinding = (a: ParsedKeyBinding, b: ParsedKeyBinding): boolean => 
 
 export const handleDefineKeyBindingDisposed = async (state: KeyBindingsState, value: string): Promise<KeyBindingsState> => {
   const { defineKeyBindingsId, items, parsedKeyBindings, selectedIndex } = state
-  const selectedItem = items[selectedIndex]
+  const selectedItem = getItemAtIndex(items, selectedIndex)
   const resetState = {
     ...state,
     defineKeyBindingsId: DefineKeyBindingMode.None,

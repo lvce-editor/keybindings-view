@@ -1,11 +1,12 @@
 import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
+import { getItemAtIndex } from '../GetItemAtIndex/GetItemAtIndex.ts'
 import { getVisibleKeyBindings } from '../GetVisibleKeyBindings/GetVisibleKeyBindings.ts'
 import * as GetWhenExpressionText from '../GetWhenExpressionText/GetWhenExpressionText.ts'
 import * as WhenExpression from '../WhenExpression/WhenExpression.ts'
 
 export const changeWhenExpression = (state: KeyBindingsState): KeyBindingsState => {
   const { items, maxLineY, minLineY, selectedIndex } = state
-  const selectedItem = items[selectedIndex]
+  const selectedItem = getItemAtIndex(items, selectedIndex)
   if (!selectedItem) {
     return state
   }
