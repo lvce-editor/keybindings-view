@@ -9,7 +9,7 @@ export const test: Test = async ({ Command, expect, KeyBindingsEditor, Locator }
   const wrapper = Locator('.TableWrapper')
   const input = Locator('.KeyBindingsSearchInputBox')
 
-  await Command.execute('KeyBindings.focusIndex', -1)
+  await KeyBindingsEditor.focusIndex(-1)
   await Command.execute('KeyBindings.handleTableFocus')
   await expect(table).toBeFocused()
   await expect(wrapper).toHaveCSS('outline-style', 'solid')

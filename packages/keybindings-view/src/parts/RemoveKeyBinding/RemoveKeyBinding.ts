@@ -1,11 +1,12 @@
 import type { KeyBindingsState } from '../KeyBindingsState/KeyBindingsState.ts'
 import type { ParsedKeyBinding } from '../ParsedKeyBinding/ParsedKeyBinding.ts'
+import { getItemAtIndex } from '../GetItemAtIndex/GetItemAtIndex.ts'
 import * as PersistKeyBindings from '../PersistKeyBindings/PersistKeyBindings.ts'
 import * as UpdateKeyBindings from '../UpdateKeyBindings/UpdateKeyBindings.ts'
 
 export const removeKeyBinding = async (state: KeyBindingsState): Promise<KeyBindingsState> => {
   const { items, parsedKeyBindings, selectedIndex } = state
-  const selectedItem = items[selectedIndex]
+  const selectedItem = getItemAtIndex(items, selectedIndex)
   if (!selectedItem) {
     return state
   }

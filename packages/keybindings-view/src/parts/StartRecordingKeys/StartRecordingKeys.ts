@@ -7,6 +7,7 @@ export const startRecordingKeys = async (state: KeyBindingsState): Promise<KeyBi
   const recordingKeysLabelWidth = await getRecordingKeysLabelWidth(true)
   const placeholder = getPlaceholder(true)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; the await only measures a constant label width
     ...state,
     focus: FocusKey.Input,
     isRecordingKeys: true,
