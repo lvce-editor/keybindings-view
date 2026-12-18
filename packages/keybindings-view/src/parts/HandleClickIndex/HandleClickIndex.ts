@@ -11,6 +11,7 @@ export const handleClickIndex = async (state: KeyBindingsState, index: number, s
     focus: WhenExpression.FocusKeyBindingsTable,
     focusedIndex: index,
     selectedIndex: index,
+    tableFocused: true,
   }
   if (showDefineKeyBinding) {
     const defineState = {

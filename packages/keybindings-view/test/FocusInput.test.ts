@@ -10,3 +10,10 @@ test('focusInput', () => {
   const newState = FocusInput.focusInput(oldState)
   expect(newState.focus).toBe(FocusKey.Input)
 })
+
+test('focusInput - clears tableFocused', () => {
+  Create.create(2, '', 0, 0, 0, 0, 0)
+  const { oldState } = KeyBindingsStates.get(2)
+  const newState = FocusInput.focusInput({ ...oldState, tableFocused: true })
+  expect(newState.tableFocused).toBe(false)
+})
