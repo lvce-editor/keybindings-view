@@ -5,5 +5,6 @@ export const handleInputFocus = (state: KeyBindingsState): KeyBindingsState => {
   return {
     ...state,
     focus: FocusKey.Input,
+    tableFocused: false,
   }
 }
