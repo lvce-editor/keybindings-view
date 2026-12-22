@@ -17,8 +17,8 @@ test('removeKeyBinding - removes the selected binding', async () => {
     selectedIndex: 0,
   }
   const result = await RemoveKeyBinding.removeKeyBinding(state)
-  expect(result.parsedKeyBindings).toEqual([])
-  expect(result.items).toEqual([])
+  expect(result.parsedKeyBindings).toStrictEqual([])
+  expect(result.items).toStrictEqual([])
   expect(result.selectedIndex).toBe(-1)
   expect(mockRpc.invocations).toHaveLength(1)
 })

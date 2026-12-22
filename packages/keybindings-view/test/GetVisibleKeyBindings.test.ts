@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import * as GetVisibleKeyBindings from '../src/parts/GetVisibleKeyBindings/GetVisibleKeyBindings.ts'
 
 test('getVisibleKeyBindings - empty array', () => {
-  expect(GetVisibleKeyBindings.getVisibleKeyBindings([], 0, 0, -1, false)).toEqual([])
+  expect(GetVisibleKeyBindings.getVisibleKeyBindings([], 0, 0, -1, false)).toStrictEqual([])
 })
 
 test('getVisibleKeyBindings - single item', () => {
@@ -20,7 +20,7 @@ test('getVisibleKeyBindings - single item', () => {
       when: 0,
     },
   ]
-  expect(GetVisibleKeyBindings.getVisibleKeyBindings(keyBindings, 0, 1, -1, false)).toEqual([
+  expect(GetVisibleKeyBindings.getVisibleKeyBindings(keyBindings, 0, 1, -1, false)).toStrictEqual([
     {
       command: 'test.command',
       commandMatches: [],
@@ -65,7 +65,7 @@ test('getVisibleKeyBindings - multiple items', () => {
       when: 0,
     },
   ]
-  expect(GetVisibleKeyBindings.getVisibleKeyBindings(keyBindings, 0, 2, 1, false)).toEqual([
+  expect(GetVisibleKeyBindings.getVisibleKeyBindings(keyBindings, 0, 2, 1, false)).toStrictEqual([
     {
       command: 'test.command1',
       commandMatches: [],
@@ -136,7 +136,7 @@ test('getVisibleKeyBindings - with slice', () => {
       when: 0,
     },
   ]
-  expect(GetVisibleKeyBindings.getVisibleKeyBindings(keyBindings, 1, 3, 1, false)).toEqual([
+  expect(GetVisibleKeyBindings.getVisibleKeyBindings(keyBindings, 1, 3, 1, false)).toStrictEqual([
     {
       command: 'test.command2',
       commandMatches: [],

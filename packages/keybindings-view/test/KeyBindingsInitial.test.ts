@@ -16,8 +16,8 @@ test('getKeyBindings', async () => {
     },
   })
   const result = await KeyBindingsInitial.getKeyBindings()
-  expect(result).toEqual(mockKeyBindings)
-  expect(mockRpc.invocations).toEqual([['KeyBindingsInitial.getKeyBindings']])
+  expect(result).toStrictEqual(mockKeyBindings)
+  expect(mockRpc.invocations).toStrictEqual([['KeyBindingsInitial.getKeyBindings']])
 })
 
 test('getKeyBindings - error handling', async () => {
@@ -27,5 +27,5 @@ test('getKeyBindings - error handling', async () => {
     },
   })
   await expect(KeyBindingsInitial.getKeyBindings()).rejects.toThrow('Failed to get key bindings')
-  expect(mockRpc.invocations).toEqual([['KeyBindingsInitial.getKeyBindings']])
+  expect(mockRpc.invocations).toStrictEqual([['KeyBindingsInitial.getKeyBindings']])
 })

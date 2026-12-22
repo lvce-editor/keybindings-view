@@ -25,7 +25,7 @@ test('resize - basic dimensions', () => {
     y: 0,
   }
   const newState = Resize.resize(state, dimensions)
-  expect(getDimensions(newState)).toEqual(dimensions)
+  expect(getDimensions(newState)).toStrictEqual(dimensions)
   expect(newState.columnWidth1).toBeCloseTo(193.33333333333334)
   expect(newState.columnWidth2).toBeCloseTo(193.33333333333334)
   expect(newState.columnWidth3).toBeCloseTo(163.33333333333334)
@@ -45,7 +45,7 @@ test('resize - zero width', () => {
     y: 0,
   }
   const newState = Resize.resize(state, dimensions)
-  expect(getDimensions(newState)).toEqual(dimensions)
+  expect(getDimensions(newState)).toStrictEqual(dimensions)
   expect(newState.columnWidth1).toBeCloseTo(-3.3333333333333335)
   expect(newState.columnWidth2).toBeCloseTo(-3.3333333333333335)
   expect(newState.columnWidth3).toBeCloseTo(-33.333333333333336)
@@ -64,7 +64,7 @@ test('resize - small width', () => {
     y: 0,
   }
   const newState = Resize.resize(state, dimensions)
-  expect(getDimensions(newState)).toEqual(dimensions)
+  expect(getDimensions(newState)).toStrictEqual(dimensions)
   expect(newState.columnWidth1).toBe(20)
   expect(newState.columnWidth2).toBe(20)
   expect(newState.columnWidth3).toBe(-10)
@@ -83,7 +83,7 @@ test('resize - large width', () => {
     y: 0,
   }
   const newState = Resize.resize(state, dimensions)
-  expect(getDimensions(newState)).toEqual(dimensions)
+  expect(getDimensions(newState)).toStrictEqual(dimensions)
   expect(newState.columnWidth1).toBeCloseTo(383.3333333333333)
   expect(newState.columnWidth2).toBeCloseTo(383.3333333333333)
   expect(newState.columnWidth3).toBeCloseTo(353.3333333333333)

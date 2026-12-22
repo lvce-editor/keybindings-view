@@ -25,7 +25,7 @@ test('getFilteredKeyBindings', () => {
     },
   ]
   const value = 'focusNext'
-  expect(FilterKeyBindings.getFilteredKeyBindings(keyBindings, value)).toEqual([
+  expect(FilterKeyBindings.getFilteredKeyBindings(keyBindings, value)).toStrictEqual([
     {
       command: 'EditorCompletion.focusNext',
       commandMatches: [21, 17, 26],
@@ -63,7 +63,7 @@ test('getFilteredKeyBindings - fuzzy search', () => {
     },
   ]
   const value = 'fpr'
-  expect(FilterKeyBindings.getFilteredKeyBindings(keyBindings, value)).toEqual([
+  expect(FilterKeyBindings.getFilteredKeyBindings(keyBindings, value)).toStrictEqual([
     {
       command: 'EditorCompletion.focusPrevious',
       commandMatches: [26, 17, 18, 22, 24],
@@ -101,7 +101,7 @@ test('getFilteredKeyBindings - exact quoted key match', () => {
     },
   ]
   const value = '"Ctrl + Space"'
-  expect(FilterKeyBindings.getFilteredKeyBindings(keyBindings, value)).toEqual([
+  expect(FilterKeyBindings.getFilteredKeyBindings(keyBindings, value)).toStrictEqual([
     {
       command: 'EditorCompletion.focusNext',
       commandMatches: [],

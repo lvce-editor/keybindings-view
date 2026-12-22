@@ -5,7 +5,7 @@ import * as KeyBindingStrings from '../src/parts/KeyBindingStrings/KeyBindingStr
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getKeyBindingsTableHeadVirtualDom', () => {
-  expect(GetKeyBindingsTableHeadVirtualDom.getKeyBindingsTableHeadVirtualDom()).toEqual([
+  expect(GetKeyBindingsTableHeadVirtualDom.getKeyBindingsTableHeadVirtualDom()).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableHead,

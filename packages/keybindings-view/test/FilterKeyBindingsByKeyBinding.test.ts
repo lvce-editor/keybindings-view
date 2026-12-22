@@ -17,7 +17,7 @@ test('filterKeyBindingsByKeyBinding - exact quoted key match', () => {
     },
   ]
   const value = '"Ctrl + Space"'
-  expect(FilterKeyBindingsByKeyBinding.filterKeyBindingsByKeyBinding(keyBindings, value)).toEqual([
+  expect(FilterKeyBindingsByKeyBinding.filterKeyBindingsByKeyBinding(keyBindings, value)).toStrictEqual([
     {
       command: 'EditorCompletion.focusNext',
       commandMatches: [],

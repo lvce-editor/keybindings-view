@@ -24,6 +24,7 @@ import { handleClickIndex } from '../HandleClickIndex/HandleClickIndex.ts'
 import * as HandleContextMenu from '../HandleContextMenu/HandleContextMenu.ts'
 import * as HandleDefineKeyBindingDisposed from '../HandleDefineKeyBindingDisposed/HandleDefineKeyBindingDisposed.ts'
 import * as HandleDoubleClick from '../HandleDoubleClick/HandleDoubleClick.ts'
+import * as HandleEscape from '../HandleEscape/HandleEscape.ts'
 import * as HandleInput from '../HandleInput/HandleInput.ts'
 import * as HandleInputFocus from '../HandleInputFocus/HandleInputFocus.ts'
 import * as HandleKeyDown from '../HandleKeyDown/HandleKeyDown.ts'
@@ -89,6 +90,7 @@ export const commandMap = {
   'KeyBindings.handleContextMenu': WrapCommand.wrapCommand(HandleContextMenu.handleContextMenu),
   'KeyBindings.handleDefineKeyBindingDisposed': WrapCommand.wrapCommand(HandleDefineKeyBindingDisposed.handleDefineKeyBindingDisposed),
   'KeyBindings.handleDoubleClick': WrapCommand.wrapCommand(HandleDoubleClick.handleDoubleClick),
+  'KeyBindings.handleEscape': WrapCommand.wrapCommand(HandleEscape.handleEscape),
   'KeyBindings.handleInput': WrapCommand.wrapCommand(HandleInput.handleInput),
   'KeyBindings.handleInputFocus': WrapCommand.wrapCommand(HandleInputFocus.handleInputFocus),
   'KeyBindings.handleKeyDown': WrapCommand.wrapCommand(HandleKeyDown.handleKeyDown),

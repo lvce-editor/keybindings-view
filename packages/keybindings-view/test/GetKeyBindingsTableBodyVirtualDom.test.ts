@@ -4,7 +4,7 @@ import * as GetKeyBindingsTableBodyVirtualDom from '../src/parts/GetKeyBindingsT
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getKeyBindingsTableBodyVirtualDom - empty keyBindings', () => {
-  expect(GetKeyBindingsTableBodyVirtualDom.getKeyBindingsTableBodyDom([])).toEqual([
+  expect(GetKeyBindingsTableBodyVirtualDom.getKeyBindingsTableBodyDom([])).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.TableBody,

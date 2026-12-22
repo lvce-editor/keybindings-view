@@ -44,7 +44,7 @@ test('handleKeyDown - recording: filters by the recorded keybinding', () => {
     parsedKeyBindings: [matching, other],
   }
   const newState = HandleKeyDown.handleKeyDown(state, false, true, false, 'v')
-  expect(newState.items).toEqual([{ ...matching, commandMatches: [], keyMatches: [] }])
+  expect(newState.items).toStrictEqual([{ ...matching, commandMatches: [], keyMatches: [] }])
 })
 
 test('handleKeyDown - Escape: delegates to handleEscape', () => {

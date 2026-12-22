@@ -22,7 +22,7 @@ test('getKeyBindingsTableBodyRowDom - should create correct virtual DOM nodes fo
   const result = GetKeyBindingsTableBodyRowVirtualDom.getKeyBindingsTableBodyRowDom(mockKeyBinding)
 
   // First node should be the tr element
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaRowIndex: 1,
     childCount: 5,
     className: 'TableRow TableRowEven',
@@ -48,7 +48,7 @@ test('getKeyBindingsTableBodyRowDom - should handle selected rows', () => {
 
   const result = GetKeyBindingsTableBodyRowVirtualDom.getKeyBindingsTableBodyRowDom(mockKeyBinding)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaRowIndex: 2,
     childCount: 5,
     className: 'TableRow TableRowOdd TableRowSelected',
@@ -74,7 +74,7 @@ test('getKeyBindingsTableBodyRowDom - should handle editing rows', () => {
 
   const result = GetKeyBindingsTableBodyRowVirtualDom.getKeyBindingsTableBodyRowDom(mockKeyBinding)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaRowIndex: 2,
       childCount: 5,

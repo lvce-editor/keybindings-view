@@ -47,7 +47,7 @@ test('resetKeyBinding - restores the default binding', async () => {
     source: 'System',
   })
   expect(result.parsedKeyBindings[1]).toBe(followingBinding)
-  expect(mockRpc.invocations.map((invocation) => invocation[0])).toEqual(['KeyBindingsInitial.getKeyBindings', 'FileSystem.writeFile'])
+  expect(mockRpc.invocations.map((invocation) => invocation[0])).toStrictEqual(['KeyBindingsInitial.getKeyBindings', 'FileSystem.writeFile'])
 })
 
 test('resetKeyBinding - removes an added binding without duplicating the default', async () => {
@@ -79,5 +79,5 @@ test('resetKeyBinding - removes an added binding without duplicating the default
 
   const result = await ResetKeyBinding.resetKeyBinding(state)
 
-  expect(result.parsedKeyBindings).toEqual([defaultBinding])
+  expect(result.parsedKeyBindings).toStrictEqual([defaultBinding])
 })

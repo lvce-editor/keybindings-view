@@ -9,7 +9,7 @@ test('saves state with selected tab and feature', () => {
     selectedIndex: 3,
   }
   const savedState = SaveState.saveState(state)
-  expect(savedState).toEqual({
+  expect(savedState).toStrictEqual({
     focus: 0,
     isRecordingKeys: false,
     isSortingByPrecedence: false,

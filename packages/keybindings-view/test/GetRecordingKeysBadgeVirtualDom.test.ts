@@ -4,7 +4,7 @@ import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomE
 
 test('getRecordingKeysBadgeVirtualDom', () => {
   const isRecordingKeys = true
-  expect(GetRecordingKeysBadgeVirtualDom.getRecordingKeysBadgeVirtualDom(isRecordingKeys)).toEqual([
+  expect(GetRecordingKeysBadgeVirtualDom.getRecordingKeysBadgeVirtualDom(isRecordingKeys)).toStrictEqual([
     {
       childCount: 1,
       className: 'InputBadge',
@@ -20,5 +20,5 @@ test('getRecordingKeysBadgeVirtualDom', () => {
 
 test('getRecordingKeysBadgeVirtualDom - disabled', () => {
   const isRecordingKeys = false
-  expect(GetRecordingKeysBadgeVirtualDom.getRecordingKeysBadgeVirtualDom(isRecordingKeys)).toEqual([])
+  expect(GetRecordingKeysBadgeVirtualDom.getRecordingKeysBadgeVirtualDom(isRecordingKeys)).toStrictEqual([])
 })

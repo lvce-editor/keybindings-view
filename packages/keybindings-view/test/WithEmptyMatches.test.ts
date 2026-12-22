@@ -26,6 +26,6 @@ test('withEmptyMatches - empties matches and preserves other fields', () => {
   expect(output[0].commandMatches).toHaveLength(0)
   expect(Array.isArray(output[0].keyMatches)).toBe(true)
   expect(output[0].keyMatches).toHaveLength(0)
-  expect(output[1].commandMatches).toEqual([])
-  expect(output[1].keyMatches).toEqual([])
+  expect(output[1].commandMatches).toStrictEqual([])
+  expect(output[1].keyMatches).toStrictEqual([])
 })

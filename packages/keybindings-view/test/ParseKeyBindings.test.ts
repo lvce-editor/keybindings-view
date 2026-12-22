@@ -10,7 +10,7 @@ test('parseKeyBindings', () => {
       when: 'focus.editorCompletions',
     },
   ]
-  expect(ParseKeyBindings.parseKeyBindings(keyBindings)).toEqual([
+  expect(ParseKeyBindings.parseKeyBindings(keyBindings)).toStrictEqual([
     {
       command: 'EditorCompletion.selectCurrent',
       isAlt: false,
@@ -32,7 +32,7 @@ test('parseKeyBindings - extension command', () => {
       key: KeyCode.Enter,
     },
   ]
-  expect(ParseKeyBindings.parseKeyBindings(keyBindings)).toEqual([
+  expect(ParseKeyBindings.parseKeyBindings(keyBindings)).toStrictEqual([
     {
       args: ['eslint.executeAutofix'],
       command: 'eslint.executeAutofix',

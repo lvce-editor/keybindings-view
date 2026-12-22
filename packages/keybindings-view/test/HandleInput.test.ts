@@ -24,7 +24,7 @@ test('handleInput - recording keys: filters by exact keybinding', () => {
   }
   const result = HandleInput.handleInput(state, 'Ctrl+V')
   expect(result.value).toBe('Ctrl+V')
-  expect(result.items).toEqual([{ ...matching, commandMatches: [], keyMatches: [] }])
+  expect(result.items).toStrictEqual([{ ...matching, commandMatches: [], keyMatches: [] }])
 })
 
 test('handleInput - clamps the scroll position and metrics when filtering shortens the list', () => {

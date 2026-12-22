@@ -10,7 +10,7 @@ test('restoreState - restores value, flags and focus', () => {
     value: 'abc',
   }
   const restored = RestoreState.restoreState(savedState)
-  expect(restored).toEqual({
+  expect(restored).toStrictEqual({
     focus: 2,
     isRecordingKeys: true,
     isSortingByPrecedence: true,

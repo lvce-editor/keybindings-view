@@ -8,7 +8,7 @@ test('getScrollBarVirtualDom', () => {
   const scrollBarThumbHeight = 100
   const scrollBarThumbTop = 50
 
-  expect(GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarThumbHeight, scrollBarThumbTop)).toEqual([
+  expect(GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarThumbHeight, scrollBarThumbTop)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ScrollBar,
@@ -24,7 +24,7 @@ test('getScrollBarVirtualDom', () => {
 })
 
 test('getScrollBarVirtualDom - zero values', () => {
-  expect(GetScrollBarVirtualDom.getScrollBarVirtualDom(0, 0)).toEqual([
+  expect(GetScrollBarVirtualDom.getScrollBarVirtualDom(0, 0)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ScrollBar,

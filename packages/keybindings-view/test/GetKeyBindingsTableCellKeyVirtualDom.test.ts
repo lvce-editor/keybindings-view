@@ -9,7 +9,7 @@ test('getKeyBindingsTableCellKeyDom - no modifiers', () => {
     isShift: false,
     key: 'A',
   }
-  expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -34,7 +34,7 @@ test('getKeyBindingsTableCellKeyDom - with ctrl', () => {
     isShift: false,
     key: 'A',
   }
-  expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.TableCell,
@@ -74,7 +74,7 @@ test('getKeyBindingsTableCellKeyDom - with shift', () => {
     isShift: true,
     key: 'A',
   }
-  expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.TableCell,
@@ -114,7 +114,7 @@ test('getKeyBindingsTableCellKeyDom - with ctrl and shift', () => {
     isShift: true,
     key: 'A',
   }
-  expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellKeyVirtualDom.getKeyBindingsTableCellKeyDom(keyBinding)).toStrictEqual([
     {
       childCount: 5,
       className: ClassNames.TableCell,

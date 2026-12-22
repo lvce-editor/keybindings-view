@@ -9,12 +9,12 @@ test('renderFocus - defaults to KeyBindingsFilter selector', () => {
   const oldState: KeyBindingsState = { ...createDefaultState() }
   const newState: KeyBindingsState = { ...createDefaultState() }
   const result = renderFocus(oldState, newState)
-  expect(result).toEqual(['Viewlet.focusSelector', 1, `[name="${InputName.KeyBindingsFilter}"]`])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 1, `[name="${InputName.KeyBindingsFilter}"]`])
 })
 
 test('renderFocus - when focus is WhenExpression uses WhenExpression selector', () => {
   const oldState: KeyBindingsState = { ...createDefaultState() }
   const newState: KeyBindingsState = { ...createDefaultState(), focus: WhenExpression.FocusKeyBindingsWhenExpression }
   const result = renderFocus(oldState, newState)
-  expect(result).toEqual(['Viewlet.focusSelector', 1, `[name="${InputName.WhenExpression}"]`])
+  expect(result).toStrictEqual(['Viewlet.focusSelector', 1, `[name="${InputName.WhenExpression}"]`])
 })
