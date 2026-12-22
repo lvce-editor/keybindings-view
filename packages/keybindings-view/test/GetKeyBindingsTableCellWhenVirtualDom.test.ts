@@ -7,7 +7,7 @@ test('getKeyBindingsTableCellWhenDom - with when condition', () => {
   const keyBinding = {
     when: 'editorFocus',
   }
-  expect(GetKeyBindingsTableCellWhenVirtualDom.getKeyBindingsTableCellWhenDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellWhenVirtualDom.getKeyBindingsTableCellWhenDom(keyBinding)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -25,7 +25,7 @@ test('getKeyBindingsTableCellWhenDom - without when condition', () => {
   const keyBinding = {
     when: '',
   }
-  expect(GetKeyBindingsTableCellWhenVirtualDom.getKeyBindingsTableCellWhenDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellWhenVirtualDom.getKeyBindingsTableCellWhenDom(keyBinding)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -43,7 +43,7 @@ test('getKeyBindingsTableCellWhenDom - undefined when condition', () => {
   const keyBinding = {
     when: undefined,
   }
-  expect(GetKeyBindingsTableCellWhenVirtualDom.getKeyBindingsTableCellWhenDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellWhenVirtualDom.getKeyBindingsTableCellWhenDom(keyBinding)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,

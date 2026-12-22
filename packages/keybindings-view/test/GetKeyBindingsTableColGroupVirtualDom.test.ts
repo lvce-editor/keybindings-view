@@ -8,7 +8,7 @@ test('getKeyBindingsTableColGroupVirtualDom', () => {
   const columnWidth2 = 200
   const columnWidth3 = 300
 
-  expect(GetKeyBindingsTableColGroupVirtualDom.getKeyBindingsTableColGroupVirtualDom(columnWidth1, columnWidth2, columnWidth3)).toEqual([
+  expect(GetKeyBindingsTableColGroupVirtualDom.getKeyBindingsTableColGroupVirtualDom(columnWidth1, columnWidth2, columnWidth3)).toStrictEqual([
     {
       childCount: 5,
       className: ClassNames.TableColGroup,
@@ -43,7 +43,7 @@ test('getKeyBindingsTableColGroupVirtualDom', () => {
 })
 
 test('getKeyBindingsTableColGroupVirtualDom - zero widths', () => {
-  expect(GetKeyBindingsTableColGroupVirtualDom.getKeyBindingsTableColGroupVirtualDom(0, 0, 0)).toEqual([
+  expect(GetKeyBindingsTableColGroupVirtualDom.getKeyBindingsTableColGroupVirtualDom(0, 0, 0)).toStrictEqual([
     {
       childCount: 5,
       className: ClassNames.TableColGroup,

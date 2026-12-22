@@ -4,7 +4,7 @@ import * as GetKeyBindingsTableCellSourceVirtualDom from '../src/parts/GetKeyBin
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getKeyBindingsTableCellSourceDom', () => {
-  expect(GetKeyBindingsTableCellSourceVirtualDom.getKeyBindingsTableCellSourceDom({ source: 'User' })).toEqual([
+  expect(GetKeyBindingsTableCellSourceVirtualDom.getKeyBindingsTableCellSourceDom({ source: 'User' })).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,

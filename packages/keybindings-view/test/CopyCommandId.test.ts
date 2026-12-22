@@ -28,7 +28,7 @@ test('copyCommandId - writes focused command to clipboard', async () => {
 
   const result: KeyBindingsState = await CopyCommandId.copyCommandId(state)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'test.command']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'test.command']])
   expect(result).toBe(state)
 })
 
@@ -47,6 +47,6 @@ test('copyCommandId - no focused item does nothing', async () => {
 
   const result: KeyBindingsState = await CopyCommandId.copyCommandId(state)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })

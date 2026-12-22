@@ -17,7 +17,7 @@ test('persistKeyBindings - writes raw keybindings to app storage', async () => {
 
   await PersistKeyBindings.persistKeyBindings([keyBinding])
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'FileSystem.writeFile',
       'app://keybindings.json',

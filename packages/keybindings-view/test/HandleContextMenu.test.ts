@@ -10,7 +10,7 @@ test('handleContextMenu - shows context menu', async () => {
   })
   const state = createDefaultState()
   const result = await HandleContextMenu.handleContextMenu(state, 0, 10, 100)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', state.uid, MenuEntryId.KeyBindingsTable, 10, 100, { menuId: MenuEntryId.KeyBindingsTable }],
   ])
   expect(result).toBe(state)

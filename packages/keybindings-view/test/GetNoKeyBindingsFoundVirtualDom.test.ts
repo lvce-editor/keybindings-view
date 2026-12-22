@@ -5,7 +5,7 @@ import * as GetNoKeyBindingsFoundVirtualDom from '../src/parts/GetNoKeyBindingsF
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getNoKeyBindingsFoundVirtualDom', () => {
-  expect(GetNoKeyBindingsFoundVirtualDom.getNoKeyBindingsFoundVirtualDom()).toEqual([
+  expect(GetNoKeyBindingsFoundVirtualDom.getNoKeyBindingsFoundVirtualDom()).toStrictEqual([
     {
       childCount: 1,
       className: mergeClassNames(ClassNames.Message, ClassNames.NoMatchingKeyBindingsFoundMessage),

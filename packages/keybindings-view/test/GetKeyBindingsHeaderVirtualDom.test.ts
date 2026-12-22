@@ -12,7 +12,7 @@ test('getKeyBindingsHeaderVirtualDom', () => {
   const sort = false
   const hasValue = true
   const placeholder = 'Type to search in keybindings'
-  expect(GetKeyBindingsHeaderVirtualDom.getKeyBindingsHeaderVirtualDom(isRecordingKeys, sort, hasValue, placeholder)).toEqual([
+  expect(GetKeyBindingsHeaderVirtualDom.getKeyBindingsHeaderVirtualDom(isRecordingKeys, sort, hasValue, placeholder)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.KeyBindingsHeader,

@@ -20,7 +20,7 @@ const createKeyBinding = (commandMatches: readonly number[]): VisibleKeyBinding 
 
 test('getKeyBindingsTableCellCommandDom - without matches', () => {
   const keyBinding = createKeyBinding([])
-  expect(GetKeyBindingsTableCellCommandVirtualDom.getKeyBindingsTableCellCommandDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellCommandVirtualDom.getKeyBindingsTableCellCommandDom(keyBinding)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -36,7 +36,7 @@ test('getKeyBindingsTableCellCommandDom - without matches', () => {
 
 test('getKeyBindingsTableCellCommandDom - with empty matches', () => {
   const keyBinding = createKeyBinding([])
-  expect(GetKeyBindingsTableCellCommandVirtualDom.getKeyBindingsTableCellCommandDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellCommandVirtualDom.getKeyBindingsTableCellCommandDom(keyBinding)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,
@@ -52,7 +52,7 @@ test('getKeyBindingsTableCellCommandDom - with empty matches', () => {
 
 test('getKeyBindingsTableCellCommandDom - with highlights', () => {
   const keyBinding = createKeyBinding([0, 1, 3])
-  expect(GetKeyBindingsTableCellCommandVirtualDom.getKeyBindingsTableCellCommandDom(keyBinding)).toEqual([
+  expect(GetKeyBindingsTableCellCommandVirtualDom.getKeyBindingsTableCellCommandDom(keyBinding)).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.TableCell,

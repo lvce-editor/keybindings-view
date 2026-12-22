@@ -7,7 +7,7 @@ test('filterKeyBindingsDefault - fuzzy command match', () => {
     { command: 'EditorCompletion.focusPrevious', key: 'ArrowUp' },
   ]
   const value = 'fpr'
-  expect(FilterKeyBindingsDefault.filterKeyBindingsDefault(keyBindings, value)).toEqual([
+  expect(FilterKeyBindingsDefault.filterKeyBindingsDefault(keyBindings, value)).toStrictEqual([
     {
       command: 'EditorCompletion.focusPrevious',
       commandMatches: [26, 17, 18, 22, 24],

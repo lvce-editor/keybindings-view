@@ -36,7 +36,7 @@ test('copyCommandTitle - writes focused command title to clipboard', async () =>
 
   const result: KeyBindingsState = await CopyCommandTitle.copyCommandTitle(state)
 
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ClipBoard.writeText', 'ActivityBar: Focus Next']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ClipBoard.writeText', 'ActivityBar: Focus Next']])
   expect(result).toBe(state)
 })
 
@@ -67,7 +67,7 @@ test('copyCommandTitle - falls back to command id when title is unavailable', as
 
   const result: KeyBindingsState = await CopyCommandTitle.copyCommandTitle(state)
 
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ClipBoard.writeText', 'test.command']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ClipBoard.writeText', 'test.command']])
   expect(result).toBe(state)
 })
 
@@ -89,6 +89,6 @@ test('copyCommandTitle - no focused item does nothing', async () => {
 
   const result: KeyBindingsState = await CopyCommandTitle.copyCommandTitle(state)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result).toBe(state)
 })

@@ -8,5 +8,5 @@ test('renderWhenExpressionValue - sets when expression input value', () => {
   const oldState: KeyBindingsState = createDefaultState()
   const newState: KeyBindingsState = { ...oldState, uid: 1, whenExpressionText: 'abc' }
   const result = renderWhenExpressionValue(oldState, newState)
-  expect(result).toEqual(['Viewlet.setValueByName', 1, InputName.WhenExpression, 'abc'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 1, InputName.WhenExpression, 'abc'])
 })

@@ -15,7 +15,7 @@ test('renderColumnWidths', () => {
 
   const result = renderColumnWidths(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'Viewlet.setCss',
     1,
     `.KeyBindings {

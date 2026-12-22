@@ -11,5 +11,7 @@ test('show2 - invokes context menu with correct items', async () => {
   const x = 100
   const y = 200
   await ContextMenu.show2(uid, MenuEntryId.KeyBindingsTable, x, y, { menuId: MenuEntryId.KeyBindingsTable })
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', uid, MenuEntryId.KeyBindingsTable, x, y, { menuId: MenuEntryId.KeyBindingsTable }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['ContextMenu.show2', uid, MenuEntryId.KeyBindingsTable, x, y, { menuId: MenuEntryId.KeyBindingsTable }],
+  ])
 })

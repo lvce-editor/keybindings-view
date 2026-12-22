@@ -35,17 +35,7 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: WhenExpression.FocusKeyBindingsTable,
     },
     {
-      command: 'KeyBindings.selectCurrent',
-      key: KeyCode.Space,
-      when: WhenExpression.FocusKeyBindingsTable,
-    },
-    {
-      command: 'KeyBindings.selectCurrent',
-      key: KeyCode.Enter,
-      when: WhenExpression.FocusKeyBindingsTable,
-    },
-    {
-      command: 'KeyBindings.acceptWhenExprssion',
+      command: 'KeyBindings.acceptWhenExpression',
       key: KeyCode.Enter,
       when: WhenExpression.FocusKeyBindingsWhenExpression,
     },
@@ -60,7 +50,7 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: WhenExpression.FocusKeyBindingsTable,
     },
     {
-      command: 'KeyBindings.cancelEditingWhenExprssion',
+      command: 'KeyBindings.cancelEditingWhenExpression',
       key: KeyCode.Escape,
       when: WhenExpression.FocusKeyBindingsWhenExpression,
     },

@@ -7,7 +7,7 @@ import * as MergeClassNames from '../src/parts/MergeClassNames/MergeClassNames.t
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getKeyBindingsTableEditCellDom', () => {
-  expect(GetKeyBindingsTableCellEditVirtualDom.getKeyBindingsTableEditCellDom()).toEqual([
+  expect(GetKeyBindingsTableCellEditVirtualDom.getKeyBindingsTableEditCellDom()).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.TableCell,

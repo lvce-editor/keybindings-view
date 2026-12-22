@@ -9,7 +9,7 @@ test('getKeyBindingCellChildren - no modifiers', () => {
     isShift: false,
     key: 'A',
   }
-  expect(GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)).toEqual({
+  expect(GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)).toStrictEqual({
     childCount: 1,
     children: [
       {
@@ -32,7 +32,7 @@ test('getKeyBindingCellChildren - ctrl only', () => {
     isShift: false,
     key: 'A',
   }
-  expect(GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)).toEqual({
+  expect(GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)).toStrictEqual({
     childCount: 3,
     children: [
       {
@@ -70,7 +70,7 @@ test('getKeyBindingCellChildren - shift only', () => {
     isShift: true,
     key: 'A',
   }
-  expect(GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)).toEqual({
+  expect(GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)).toStrictEqual({
     childCount: 3,
     children: [
       {
@@ -108,7 +108,7 @@ test('getKeyBindingCellChildren - ctrl + shift', () => {
     isShift: true,
     key: 'A',
   }
-  expect(GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)).toEqual({
+  expect(GetKeyBindingCellChildren.getKeyBindingCellChildren(keyBinding)).toStrictEqual({
     childCount: 5,
     children: [
       {

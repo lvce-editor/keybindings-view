@@ -7,7 +7,7 @@ test('showDefineKeyBinding', async () => {
     'Viewlet.openWidget'() {},
   })
   await ShowDefineKeyBinding.showDefineKeyBinding(7)
-  expect(mockRpc.invocations).toEqual([['Viewlet.openWidget', 'DefineKeyBinding', 7]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.openWidget', 'DefineKeyBinding', 7]])
 })
 
 test('showDefineKeyBinding - error handling', async () => {

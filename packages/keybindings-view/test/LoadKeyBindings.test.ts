@@ -24,7 +24,7 @@ test('loadKeyBindings - keeps defaults and adds persisted user keybindings', asy
     rawKey: KeyCode.KeyB,
     source: 'User',
   })
-  expect(mockRpc.invocations).toEqual([['KeyBindingsInitial.getKeyBindings'], ['FileSystem.readFile', 'app://keybindings.json']])
+  expect(mockRpc.invocations).toStrictEqual([['KeyBindingsInitial.getKeyBindings'], ['FileSystem.readFile', 'app://keybindings.json']])
 })
 
 test('loadKeyBindings - parses persisted string keybindings and ignores malformed rows', async () => {
@@ -53,7 +53,7 @@ test('loadKeyBindings - parses persisted string keybindings and ignores malforme
     rawKey: ParseKeyBindingString.parseKeyBindingString('Ctrl+Shift+9'),
     source: 'User',
   })
-  expect(mockRpc.invocations).toEqual([['KeyBindingsInitial.getKeyBindings'], ['FileSystem.readFile', 'app://keybindings.json']])
+  expect(mockRpc.invocations).toStrictEqual([['KeyBindingsInitial.getKeyBindings'], ['FileSystem.readFile', 'app://keybindings.json']])
 })
 
 test('loadKeyBindings - keeps persisted snapshots authoritative after removal', async () => {
@@ -70,7 +70,7 @@ test('loadKeyBindings - keeps persisted snapshots authoritative after removal', 
 
   expect(result).toHaveLength(1)
   expect(result[0].command).toBe('test.user')
-  expect(mockRpc.invocations).toEqual([['KeyBindingsInitial.getKeyBindings'], ['FileSystem.readFile', 'app://keybindings.json']])
+  expect(mockRpc.invocations).toStrictEqual([['KeyBindingsInitial.getKeyBindings'], ['FileSystem.readFile', 'app://keybindings.json']])
 })
 
 test('loadKeyBindings - falls back to defaults for invalid persisted content', async () => {
